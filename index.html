@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>سابق بالخيرات</title>
+  <meta name="description" content="تطبيق سابق بالخيرات — دفتر شخصي فارغ لمخارج الحروف وأصول قالون والآداب الشرعية، يُحفظ على هاتفك ويعمل بدون إنترنت." />
+
+  <!-- PWA & Mobile Home Screen -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1E5947" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سابق بالخيرات" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+
+  <!-- Refined Arabic Typography (graceful offline fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="شعار سابق بالخيرات" class="brand-icon" />
+          <div class="brand-text">
+            <h1 class="brand-title">سابق بالخيرات</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="save-indicator" class="save-indicator" aria-live="polite" title="حالة الحفظ">
+            <span class="save-dot"></span>
+            <span class="save-label">محفوظ</span>
+          </span>
+          <button id="btn-install-header" class="icon-btn" type="button" data-action="open-install" aria-label="تثبيت على الهاتف" title="تثبيت على شاشة الهاتف">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+              <path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5" />
+            </svg>
+          </button>
+          <button id="btn-theme" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+            </svg>
+          </button>
+          <button id="btn-backup" class="icon-btn" type="button" aria-label="الإعدادات والنسخ الاحتياطي" title="الإعدادات والنسخ الاحتياطي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Section Tabs (works seamlessly on mobile & desktop) -->
+      <nav class="tabs-bar" aria-label="الخانات الرئيسية">
+        <div id="section-tabs" class="tabs-scroll"></div>
+        <button id="btn-add-section-top" class="tab-add-btn" type="button" title="إضافة خانة جديدة" aria-label="إضافة خانة جديدة">
+          + خانة جديدة
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Install Banner (dismissible, hidden in standalone mode) -->
+      <section id="install-banner" class="install-banner" aria-label="إضافة التطبيق إلى الشاشة الرئيسية">
+        <div class="install-banner-content">
+          <div class="install-banner-text">
+            <strong>حطّو على شاشة هاتفك</strong>
+            <span>باش تفتحو بسرعة ويخدم معاك حتى بلاش أنترنت.</span>
+          </div>
+          <div class="install-banner-actions">
+            <button id="btn-banner-install" class="btn btn-primary btn-sm" type="button">الطريقة / تثبيت</button>
+            <button id="btn-banner-dismiss" class="btn-dismiss" type="button" aria-label="إغلاق">×</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Section Header -->
+      <section class="section-head-card" id="section-head-card">
+        <div class="section-head-info">
+          <h2 id="active-section-title" class="section-head-title"></h2>
+          <span id="active-section-count" class="section-head-count"></span>
+        </div>
+        <div class="section-head-actions">
+          <button id="btn-rename-section" class="mini-btn" type="button">تغيير الاسم</button>
+          <button id="btn-delete-section" class="mini-btn danger" type="button">حذف</button>
+        </div>
+      </section>
+
+      <!-- Search (shown when user has entries) -->
+      <div class="search-box" id="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input id="search-input" type="search" placeholder="ابحث فيما كتبته..." autocomplete="off" />
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="مسح البحث">×</button>
+      </div>
+
+      <!-- Blank Editable Cards Area -->
+      <div id="content-area" class="content-area"></div>
+
+      <!-- Add Blank Card Button -->
+      <button id="btn-add-entry" class="add-entry-btn" type="button">
+        + إضافة ورقة فارغة أخرى
+      </button>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="empty-state hidden">
+        <p class="empty-state-title">ما لقينا حتى نتيجة تطابق بحثك</p>
+        <button id="btn-clear-search" class="btn btn-secondary btn-sm" type="button">عرض الكل</button>
+      </div>
+    </main>
+
+    <!-- Bottom Quick Action Bar (Mobile) -->
+    <nav class="bottom-nav" aria-label="إجراءات سريعة">
+      <button class="bottom-nav-item" id="btn-bottom-add-entry" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>ورقة جديدة</span>
+      </button>
+      <button class="bottom-nav-item" id="btn-bottom-add-section" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          <path d="M12 11v6M9 14h6" />
+        </svg>
+        <span>خانة جديدة</span>
+      </button>
+      <button class="bottom-nav-item" id="btn-bottom-backup" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+        <span>حفظ نسخة</span>
+      </button>
+      <button class="bottom-nav-item" data-action="open-install" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+          <path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5M12 18h.01" />
+        </svg>
+        <span>تثبيت</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install on Phone Home Screen Modal -->
+  <div id="modal-install" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-install-title">إضافة «سابق بالخيرات» لشاشة الهاتف</h2>
+        <button class="modal-close" data-close-modal type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="install-hero">
+          <img src="./icons/icon-192.png" alt="أيقونة سابق بالخيرات" class="install-hero-icon" />
+          <div>
+            <p class="install-hero-name">سابق بالخيرات</p>
+            <p class="install-hero-sub">يفتح كأي تطبيق عادي على شاشة هاتفك، ويحفظ كل كتاباتك محلياً بدون أنترنت.</p>
+          </div>
+        </div>
+
+        <button id="btn-native-install" class="btn btn-primary btn-block hidden" type="button">
+          تثبيت التطبيق الآن على شاشة الهاتف
+        </button>
+
+        <div id="already-installed-note" class="callout callout-success hidden">
+          التطبيق مثبّت حالياً على شاشة هاتفك ويعمل في الوضع المستقل.
+        </div>
+
+        <div class="guide-block">
+          <h3 class="guide-title">على هواتف أندرويد (Chrome)</h3>
+          <ol class="guide-steps">
+            <li>افتح رابط التطبيق في متصفح <strong>Chrome</strong>.</li>
+            <li>اضغط على زر القائمة <strong>⋮</strong> في أعلى الصفحة.</li>
+            <li>اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</li>
+            <li>اضغط <strong>«تثبيت»</strong> وتلقى أيقونة <strong>سابق بالخيرات</strong> على شاشة هاتفك.</li>
+          </ol>
+        </div>
+
+        <div class="guide-block">
+          <h3 class="guide-title">على هواتف آيفون (Safari)</h3>
+          <ol class="guide-steps">
+            <li>افتح رابط التطبيق في متصفح <strong>Safari</strong>.</li>
+            <li>اضغط على زر <strong>المشاركة</strong> (المربع اللي طالع منو سهم) في الأسفل.</li>
+            <li>اسحب لأسفل واختر <strong>«إضافة إلى الصفحة الرئيسية»</strong> (<bdi dir="ltr">Add to Home Screen</bdi>).</li>
+            <li>تأكد أن الاسم <strong>سابق بالخيرات</strong> ثم اضغط <strong>«إضافة»</strong>.</li>
+          </ol>
+        </div>
+
+        <p class="guide-note">
+          ملاحظة: باش تطلع خاصية التثبيت الحقيقية على الهاتف، لازم التطبيق يكون مرفوع على رابط <code>https://</code> (مثلاً عبر Netlify Drop أو GitHub Pages مجاناً).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Settings Modal -->
+  <div id="modal-backup" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-backup-title">البيانات والنسخ الاحتياطي</h2>
+        <button class="modal-close" data-close-modal type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">كل ما تكتبه يُحفظ تلقائياً داخل ذاكرة هاتفك فقط، ولا يُرسل لأي جهة.</p>
+
+        <div class="settings-stats">
+          <div class="stat-item">
+            <span id="stat-sections" class="stat-num">0</span>
+            <span class="stat-lbl">الخانات</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-entries" class="stat-num">0</span>
+            <span class="stat-lbl">الأوراق</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-filled" class="stat-num">0</span>
+            <span class="stat-lbl">مكتوبة</span>
+          </div>
+        </div>
+
+        <div class="action-list">
+          <button id="btn-export" class="btn btn-primary btn-block" type="button">حفظ نسخة احتياطية (JSON)</button>
+          <button id="btn-import-trigger" class="btn btn-secondary btn-block" type="button">استرجاع نسخة احتياطية</button>
+          <input id="input-import" type="file" accept=".json,application/json" class="hidden" />
+          <button id="btn-print" class="btn btn-secondary btn-block" type="button">طباعة الدفتر / حفظ PDF</button>
+          <button id="btn-clear-all" class="btn btn-danger btn-block" type="button">تفريغ جميع الكتابات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Rename Section Modal -->
+  <div id="modal-section" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-section-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-section-title">إضافة خانة جديدة</h2>
+        <button class="modal-close" data-close-modal type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="form-section" class="modal-body">
+        <label class="field-label" for="section-name-input">اسم الخانة</label>
+        <input id="section-name-input" class="field-input" type="text" placeholder="اكتب اسم الخانة..." required />
+        <div class="modal-footer-btns">
+          <button type="submit" class="btn btn-primary">حفظ</button>
+          <button type="button" class="btn btn-secondary" data-close-modal>إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
